@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11111b">
+<title>MY PLAYLIST — 음악 큐레이션</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+:root{--bg:#101018;--panel:#191923;--panel2:#22222e;--text:#f5f4fa;--muted:#9999ad;--line:rgba(255,255,255,.09);--accent:#b7a2ff;--pink:#ff8fbd;--mint:#8ee7c5;--yellow:#ffd47a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans','Noto Sans KR',sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell{max-width:1240px;margin:auto;padding:0 34px 70px}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-size:17px;font-weight:800;letter-spacing:2px}.logo span{color:var(--accent)}.nav{display:flex;gap:28px;color:var(--muted);font-size:13px}.nav a{color:inherit;text-decoration:none}.nav a:hover{color:white}.profile{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ffc4dd,#9c89ff);display:grid;place-items:center;color:#201a32;font-weight:700}
+.hero{padding:54px 0 38px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2.2px;font-weight:700}.hero h1{font-size:clamp(36px,5vw,62px);line-height:1.12;letter-spacing:-2.8px;margin:15px 0}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{color:var(--muted);line-height:1.8;font-size:14px;max-width:480px}
+.hero-art{height:240px;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(135deg,#302453,#9c547c 55%,#e8a078);display:flex;align-items:center;justify-content:center}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;filter:blur(1px)}.hero-art:before{width:230px;height:230px;background:rgba(255,220,169,.65);top:-85px;right:-20px}.hero-art:after{width:170px;height:170px;background:rgba(155,125,255,.65);bottom:-75px;left:15px}.art-orb{width:140px;height:140px;border-radius:50%;z-index:1;background:linear-gradient(135deg,#ffb4d3,#8c7aff);box-shadow:0 20px 70px #25153d;display:grid;place-items:center;font-size:44px}.art-label{position:absolute;z-index:2;bottom:22px;left:24px;font-size:11px;letter-spacing:2px;color:#fff}
+.section{margin-top:30px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.section-head h2{font-size:21px;margin:0;letter-spacing:-.5px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:12px}.small-link{background:none;color:var(--accent);font-size:12px}
+.daily{display:grid;grid-template-columns:160px 1fr auto;gap:22px;align-items:center;background:linear-gradient(110deg,#26213b,#24212c);border:1px solid rgba(183,162,255,.15);border-radius:20px;padding:18px}.daily-cover{width:160px;height:145px;border-radius:14px;background:linear-gradient(145deg,#d8a3fc,#6d68d8 45%,#313b66);display:grid;place-items:center;font-size:45px;position:relative;overflow:hidden}.daily-cover:after{content:"";position:absolute;width:160px;height:160px;border:1px solid rgba(255,255,255,.25);border-radius:50%;top:25px;left:35px}.daily-copy h3{font-size:20px;margin:8px 0}.daily-copy p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}.daily-tag{display:inline-block;color:#d7cbff;background:rgba(183,162,255,.12);padding:6px 9px;border-radius:30px;font-size:10px;letter-spacing:1px}.daily-btn{background:#f4efff;color:#272139;padding:12px 17px;border-radius:12px;font-weight:700;font-size:12px}
+.controls{background:var(--panel);border:1px solid var(--line);padding:23px;border-radius:20px}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.field label{display:block;font-size:12px;color:#c4c4d4;margin-bottom:11px;font-weight:600}.select{width:100%;background:#252531;border:1px solid var(--line);color:white;border-radius:10px;padding:12px 13px;font-size:13px;outline:none}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:9px 13px;border-radius:30px;background:#252531;border:1px solid transparent;color:#b9b9c8;font-size:12px;transition:.2s}.chip:hover{border-color:#71619c;color:#fff}.chip.active{background:rgba(183,162,255,.16);border-color:rgba(183,162,255,.5);color:#d7caff}
+.mood-field{grid-column:span 2}.theme-field{grid-column:span 3}.generate-row{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:19px;border-top:1px solid var(--line)}.hint{font-size:11px;color:var(--muted)}.generate{background:linear-gradient(110deg,#b7a2ff,#ff9fc9);color:#201a2e;padding:13px 22px;border-radius:12px;font-weight:800;font-size:13px;box-shadow:0 8px 25px rgba(183,162,255,.15)}.generate:hover{transform:translateY(-1px)}
+.results{margin-top:32px}.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.result-head h2{font-size:21px;margin:0}.result-head .sub{color:var(--muted);font-size:12px;margin-top:5px}.track-list{display:flex;flex-direction:column;gap:9px}.track{display:grid;grid-template-columns:54px 1fr minmax(170px,280px) 40px;align-items:center;gap:14px;padding:11px 14px;background:#191922;border:1px solid transparent;border-radius:14px;transition:.2s}.track:hover{background:#22222e;border-color:var(--line)}.cover{width:54px;height:54px;border-radius:10px;display:grid;place-items:center;font-size:23px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.track-info h3{font-size:14px;margin:0 0 5px;font-weight:600}.track-info span{font-size:12px;color:var(--muted)}.reason{font-size:11px;color:#a5a5b8;line-height:1.5}.like{background:none;color:#77778a;font-size:19px}.like.liked{color:#ff8fbd}.track-num{display:none}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.theme-card{height:140px;border-radius:16px;padding:15px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.2s}.theme-card:hover{transform:translateY(-3px)}.theme-card b{font-size:13px;z-index:1}.theme-card span{font-size:28px;align-self:flex-end;z-index:1}.theme-card small{font-size:10px;z-index:1;color:rgba(255,255,255,.75)}.theme-card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.13);right:-28px;top:-25px}
+.footer{margin-top:60px;border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;color:#77778b;font-size:11px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#eee9ff;color:#211a31;padding:12px 18px;border-radius:30px;font-size:13px;font-weight:700;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.shell{padding:0 22px 45px}.hero{grid-template-columns:1fr;padding-top:38px}.hero-art{height:190px}.control-grid{grid-template-columns:1fr 1fr}.mood-field,.theme-field{grid-column:span 2}.cards{grid-template-columns:repeat(3,1fr)}.daily{grid-template-columns:115px 1fr}.daily-cover{width:115px;height:120px}.daily-btn{grid-column:2;justify-self:start}.track{grid-template-columns:48px 1fr 35px}.cover{width:48px;height:48px}.reason{display:none}}
+@media(max-width:540px){.shell{padding:0 16px 36px}.topbar{height:65px}.nav{gap:14px;font-size:11px}.nav a:nth-child(2){display:none}.hero{gap:18px;padding:32px 0 24px}.hero h1{letter-spacing:-1.8px}.hero p{font-size:13px}.hero-art{height:160px}.art-orb{width:100px;height:100px;font-size:32px}.section-head h2,.result-head h2{font-size:18px}.daily{padding:13px;gap:13px;grid-template-columns:95px 1fr}.daily-cover{width:95px;height:100px;font-size:30px}.daily-copy h3{font-size:16px}.daily-copy p{font-size:11px}.daily-btn{padding:10px 13px}.controls{padding:16px}.control-grid{grid-template-columns:1fr;gap:18px}.mood-field,.theme-field{grid-column:span 1}.chip{padding:8px 11px;font-size:11px}.generate-row{gap:12px}.hint{max-width:150px;line-height:1.5}.generate{padding:12px 15px}.track{padding:9px;gap:10px;grid-template-columns:42px 1fr 30px}.cover{width:42px;height:42px;font-size:19px}.track-info h3{font-size:13px}.track-info span{font-size:11px}.cards{grid-template-columns:repeat(2,1fr)}.theme-card{height:120px}.footer{gap:10px;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="logo">MY <span>PLAYLIST</span></div>
+  <nav class="nav"><a href="#recommend">음악 추천</a><a href="#themes">테마 탐색</a><a href="#daily">오늘의 음악</a></nav>
+  <div class="profile" title="내 플레이리스트">M</div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">MUSIC FOR EVERY MOMENT</div>
+    <h1>오늘의 기분,<br><em>음악으로 채우다.</em></h1>
+    <p>지금의 나에게 어울리는 음악을 찾아보세요.<br>기분과 취향, 계절을 조합해 나만의 플레이리스트를 만듭니다.</p>
+  </div>
+  <div class="hero-art"><div class="art-orb">♫</div><div class="art-label">YOUR MOMENT · YOUR SOUND</div></div>
+</section>
+
+<section class="section" id="daily">
+  <div class="section-head"><div><h2>오늘의 추천 음악</h2><p>선택한 취향과 오늘의 날짜를 조합한 데일리 픽</p></div><button class="small-link" id="dailyRefresh">다른 곡 보기 ↗</button></div>
+  <div class="daily">
+    <div class="daily-cover" id="dailyCover">☁️</div>
+    <div class="daily-copy"><span class="daily-tag">DAILY PICK</span><h3 id="dailyTitle">오늘은 가볍게, 마음을 환기해요</h3><p id="dailyText">잠깐의 여유가 필요한 순간. 부드러운 멜로디가 오늘을 조금 더 편안하게 만들어 줄 거예요.</p></div>
+    <button class="daily-btn" id="dailyRecommend">오늘의 리스트 보기</button>
+  </div>
+</section>
+
+<section class="section" id="recommend">
+  <div class="section-head"><div><h2>나만의 플레이리스트</h2><p>조건을 선택하면 취향에 맞는 5곡을 추천해 드려요.</p></div></div>
+  <div class="controls">
+    <div class="control-grid">
+      <div class="field"><label>나의 연령대</label><select class="select" id="age"><option value="all">모든 연령</option><option>10대</option><option>20대</option><option>30대</option><option>40대</option><option>50대</option><option>60대 이상</option></select></div>
+      <div class="field"><label>계절</label><select class="select" id="season"><option value="all">모든 계절</option><option>봄</option><option>여름</option><option>가을</option><option>겨울</option></select></div>
+      <div class="field"><label>음악 분위기</label><select class="select" id="vibe"><option value="all">모든 분위기</option><option>감성적인</option><option>잔잔한</option><option>신나는</option><option>몽환적인</option><option>따뜻한</option><option>레트로</option><option>힙한</option></select></div>
+      <div class="field mood-field"><label>지금 나의 기분</label><div class="chips" id="moods">
+        <button class="chip" data-value="행복">😊 행복해</button><button class="chip" data-value="설렘">💗 설레</button><button class="chip" data-value="우울">🌧 우울해</button><button class="chip" data-value="지침">😮‍💨 지쳤어</button><button class="chip" data-value="집중">🧠 집중하고 싶어</button><button class="chip" data-value="평온">🌿 평온해</button><button class="chip" data-value="분노">🔥 답답해</button>
+      </div></div>
+      <div class="field theme-field"><label>상황 / 테마</label><div class="chips" id="themes">
+        <button class="chip" data-value="크리스마스">🎄 크리스마스</button><button class="chip" data-value="감성">💭 감성</button><button class="chip" data-value="설렘">💕 설렘</button><button class="chip" data-value="휴식">🛋 휴식</button><button class="chip" data-value="여행">✈️ 여행</button><button class="chip" data-value="운동">🏃 운동</button><button class="chip" data-value="공부">📚 공부</button><button class="chip" data-value="드라이브">🚗 드라이브</button><button class="chip" data-value="출근">☀️ 출근길</button>
+      </div></div>
+    </div>
+    <div class="generate-row"><span class="hint">취향을 여러 개 선택할수록 추천이 구체적으로 달라져요.</span><button class="generate" id="generate">✦ 플레이리스트 만들기</button></div>
+  </div>
+  <div class="results">
+    <div class="result-head"><div><h2 id="resultTitle">오늘의 무드 믹스</h2><div class="sub" id="resultSub">지금 듣기 좋은 음악 5곡을 골랐어요.</div></div><button class="small-link" id="again">↻ 다시 추천받기</button></div>
+    <div class="track-list" id="tracks"></div>
+  </div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><h2>연령대별 플레이리스트</h2><p>세대의 취향과 추억을 담은 음악 큐레이션</p></div></div>
+ <div class="cards" id="ageCards">
+  <div class="theme-card" data-age="10대" style="background:linear-gradient(140deg,#4756a8,#9b82ed)"><b>TEEN VIBES</b><small>10대 · 트렌디한 감성</small><span>🎧</span></div>
+  <div class="theme-card" data-age="20대" style="background:linear-gradient(140deg,#d55f93,#f4a5b8)"><b>TWENTIES</b><small>20대 · 설렘과 자유</small><span>💿</span></div>
+  <div class="theme-card" data-age="30대" style="background:linear-gradient(140deg,#b65d55,#e6a77c)"><b>THIRTY</b><small>30대 · 균형과 여유</small><span>🌇</span></div>
+  <div class="theme-card" data-age="40대" style="background:linear-gradient(140deg,#4d777c,#83b8a8)"><b>FORTY</b><small>40대 · 깊은 감성과 추억</small><span>🌿</span></div>
+  <div class="theme-card" data-age="50대" style="background:linear-gradient(140deg,#866a4b,#d0ad7c)"><b>FIFTY</b><small>50대 · 익숙한 명곡</small><span>🎙</span></div>
+  <div class="theme-card" data-age="60대 이상" style="background:linear-gradient(140deg,#64577b,#b6a4c9)"><b>TIMELESS</b><small>60대+ · 오래된 멜로디</small><span>🎼</span></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><h2>계절을 듣다</h2><p>계절의 풍경과 어울리는 노래들</p></div></div>
+ <div class="cards">
+  <div class="theme-card" data-season="봄" style="background:linear-gradient(140deg,#c56f9b,#f4b6c9)"><b>SPRING</b><small>산뜻한 시작</small><span>🌸</span></div>
+  <div class="theme-card" data-season="여름" style="background:linear-gradient(140deg,#318d9a,#6ac4cb)"><b>SUMMER</b><small>푸른 에너지</small><span>🌊</span></div>
+  <div class="theme-card" data-season="가을" style="background:linear-gradient(140deg,#9a6540,#d9a16c)"><b>AUTUMN</b><small>깊어지는 감성</small><span>🍂</span></div>
+  <div class="theme-card" data-season="겨울" style="background:linear-gradient(140deg,#53668f,#a8c3df)"><b>WINTER</b><small>포근한 온기</small><span>❄️</span></div>
+  <div class="theme-card" data-theme="크리스마스" style="background:linear-gradient(140deg,#8a3549,#d46a79)"><b>CHRISTMAS</b><small>반짝이는 연말</small><span>🎄</span></div>
+  <div class="theme-card" data-theme="여행" style="background:linear-gradient(140deg,#5b6eae,#8ab7db)"><b>TRAVEL</b><small>떠나고 싶은 순간</small><span>✈️</span></div>
+ </div>
+</section>
+<footer class="footer"><span>MY PLAYLIST · FIND YOUR SOUND</span><span>음악 추천 콘텐츠 · 재생 기능은 제공하지 않습니다.</span></footer>
+</div><div class="toast" id="toast"></div>
+<script>
+const library=[
+{t:"Ditto",a:"NewJeans",why:"담백한 리듬과 아련한 분위기가 지금의 감정을 자연스럽게 감싸줘요.",m:["감성","평온","설렘"],v:["감성적인","잔잔한"],s:["겨울","가을"],age:["10대","20대"],theme:["감성","설렘"],g:"K-pop",c:"linear-gradient(135deg,#9ab3d3,#5b718c)",e:"🫧"},
+{t:"밤편지",a:"아이유",why:"조용한 밤, 마음속 말을 차분하게 꺼내 보고 싶을 때 잘 어울려요.",m:["우울","평온","지침"],v:["잔잔한","감성적인"],s:["봄","가을","겨울"],age:["20대","30대","40대"],theme:["감성","휴식"],g:"K-pop",c:"linear-gradient(135deg,#526b7c,#a3b5bb)",e:"🌙"},
+{t:"사건의 지평선",a:"윤하",why:"멈춰 있던 마음을 다시 움직이게 하는 밝고 시원한 에너지가 있어요.",m:["행복","분노","설렘"],v:["신나는","감성적인"],s:["봄","여름"],age:["10대","20대","30대"],theme:["여행","드라이브"],g:"K-pop",c:"linear-gradient(135deg,#f29a70,#e8c36e)",e:"🌅"},
+{t:"좋은 날",a:"아이유",why:"기분 좋은 설렘과 사랑스러운 에너지로 하루의 분위기를 바꿔줘요.",m:["행복","설렘"],v:["신나는","따뜻한"],s:["봄"],age:["10대","20대","30대"],theme:["설렘"],g:"K-pop",c:"linear-gradient(135deg,#e88bb8,#f5c8c4)",e:"🌷"},
+{t:"Love Lee",a:"AKMU",why:"가볍고 귀여운 리듬이 기분을 산뜻하게 환기해 줍니다.",m:["행복","설렘"],v:["신나는","따뜻한"],s:["봄","여름"],age:["10대","20대"],theme:["설렘"],g:"K-pop",c:"linear-gradient(135deg,#e5a5a0,#f3d79c)",e:"🍋"},
+{t:"한 페이지가 될 수 있게",a:"DAY6",why:"청춘의 한 장면처럼 벅차오르는 감정과 힘을 전해줘요.",m:["행복","지침","설렘"],v:["신나는","감성적인"],s:["봄","여름"],age:["10대","20대","30대"],theme:["여행","출근"],g:"밴드",c:"linear-gradient(135deg,#79a7d3,#b6d4ed)",e:"📘"},
+{t:"어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",a:"AKMU",why:"복잡한 마음을 억지로 정리하지 않고 그대로 바라보게 해요.",m:["우울","감성"],v:["감성적인","잔잔한"],s:["가을","겨울"],age:["20대","30대","40대"],theme:["감성"],g:"K-pop",c:"linear-gradient(135deg,#756e9d,#c5a9bd)",e:"🌫️"},
+{t:"Hype Boy",a:"NewJeans",why:"리듬이 경쾌해 산뜻하게 기분을 끌어올리고 싶을 때 좋아요.",m:["행복","설렘"],v:["신나는","힙한"],s:["여름","봄"],age:["10대","20대"],theme:["운동","출근"],g:"K-pop",c:"linear-gradient(135deg,#6b8bc5,#a9c3ef)",e:"🪩"},
+{t:"LOVE DIVE",a:"IVE",why:"세련된 비트와 자신감 있는 분위기로 일상에 리듬을 더해줘요.",m:["행복","설렘","분노"],v:["힙한","신나는"],s:["여름"],age:["10대","20대"],theme:["운동"],g:"K-pop",c:"linear-gradient(135deg,#7764b8,#d2a8d5)",e:"💎"},
+{t:"Dynamite",a:"BTS",why:"디스코 리듬과 밝은 에너지로 가볍게 몸을 움직이고 싶을 때.",m:["행복","지침"],v:["신나는","레트로"],s:["여름","봄"],age:["10대","20대","30대","40대"],theme:["운동","출근"],g:"팝",c:"linear-gradient(135deg,#f1bd61,#f7e3a7)",e:"✨"},
+{t:"비밀번호 486",a:"윤하",why:"기분 좋은 밴드 사운드와 풋풋한 감성이 기분을 환하게 만들어요.",m:["행복","설렘"],v:["신나는","레트로"],s:["봄"],age:["20대","30대","40대"],theme:["설렘"],g:"K-pop",c:"linear-gradient(135deg,#e59e83,#f3c2b0)",e:"💌"},
+{t:"아름다운 구속",a:"김종서",why:"시원하게 뻗는 보컬이 답답했던 마음을 풀어주는 느낌이에요.",m:["행복","분노"],v:["신나는","레트로"],s:["여름"],age:["30대","40대","50대"],theme:["드라이브"],g:"록",c:"linear-gradient(135deg,#b66a5a,#e2a27b)",e:"🎸"},
+{t:"너의 의미",a:"아이유 feat. 김창완",why:"따뜻하고 편안한 목소리가 일상의 소중한 순간을 떠올리게 해요.",m:["평온","설렘","지침"],v:["따뜻한","잔잔한"],s:["봄","가을"],age:["20대","30대","40대","50대"],theme:["휴식","감성"],g:"K-pop",c:"linear-gradient(135deg,#9aa88c,#d5d4a9)",e:"🍃"},
+{t:"벚꽃 엔딩",a:"버스커 버스커",why:"봄날의 거리와 설레는 기억을 떠올리게 하는 계절의 대표곡이에요.",m:["행복","설렘"],v:["따뜻한","감성적인"],s:["봄"],age:["10대","20대","30대","40대"],theme:["여행","설렘"],g:"밴드",c:"linear-gradient(135deg,#e8a4b4,#f4d4b2)",e:"🌸"},
+{t:"여수 밤바다",a:"버스커 버스커",why:"여행지의 밤공기와 풍경을 천천히 즐기는 듯한 감성을 줘요.",m:["평온","감성","지침"],v:["잔잔한","감성적인"],s:["여름","가을"],age:["20대","30대","40대"],theme:["여행","휴식"],g:"밴드",c:"linear-gradient(135deg,#3f718c,#87a9b9)",e:"🌊"},
+{t:"걱정말아요 그대",a:"이적",why:"괜찮다는 말을 담담하게 건네며 지친 마음에 위로를 전해요.",m:["우울","지침","평온"],v:["따뜻한","잔잔한"],s:["가을","겨울"],age:["20대","30대","40대","50대","60대 이상"],theme:["휴식","감성"],g:"발라드",c:"linear-gradient(135deg,#817d8c,#c7c0bd)",e:"🕯️"},
+{t:"취중진담",a:"김동률",why:"솔직한 감정과 섬세한 멜로디가 오래된 기억을 조용히 불러와요.",m:["우울","감성","설렘"],v:["감성적인","잔잔한"],s:["가을","겨울"],age:["20대","30대","40대","50대"],theme:["감성"],g:"발라드",c:"linear-gradient(135deg,#736b82,#b5a5b8)",e:"🍷"},
+{t:"너에게 난, 나에게 넌",a:"자전거 탄 풍경",why:"따뜻한 기타 선율이 여행과 추억의 장면에 자연스럽게 어울려요.",m:["평온","설렘","행복"],v:["따뜻한","잔잔한"],s:["봄","가을"],age:["20대","30대","40대","50대"],theme:["여행","감성"],g:"포크",c:"linear-gradient(135deg,#92a58e,#c9c8a5)",e:"🚲"},
+{t:"가을 아침",a:"아이유",why:"맑고 포근한 편곡이 아침 공기와 어울리는 여유를 만들어 줘요.",m:["평온","행복"],v:["따뜻한","잔잔한"],s:["가을"],age:["10대","20대","30대","40대"],theme:["휴식","출근"],g:"K-pop",c:"linear-gradient(135deg,#c5a16b,#e8d1a2)",e:"☕"},
+{t:"선물",a:"멜로망스",why:"따뜻한 보컬과 사랑스러운 가사가 설렘 가득한 순간을 완성해요.",m:["설렘","행복"],v:["따뜻한","감성적인"],s:["봄","겨울"],age:["10대","20대","30대"],theme:["설렘"],g:"발라드",c:"linear-gradient(135deg,#e7a1ac,#f4d0c5)",e:"🎁"},
+{t:"Santa Tell Me",a:"Ariana Grande",why:"경쾌한 팝 사운드로 크리스마스의 설렘을 한껏 높여줘요.",m:["행복","설렘"],v:["신나는","따뜻한"],s:["겨울"],age:["10대","20대","30대"],theme:["크리스마스"],g:"팝",c:"linear-gradient(135deg,#c95e73,#f2b5b5)",e:"🎄"},
+{t:"Last Christmas",a:"Wham!",why:"익숙한 멜로디와 겨울의 낭만이 함께하는 연말 클래식.",m:["감성","설렘","우울"],v:["레트로","감성적인"],s:["겨울"],age:["10대","20대","30대","40대","50대"],theme:["크리스마스","감성"],g:"팝",c:"linear-gradient(135deg,#4b8c77,#a7c7a8)",e:"🎅"},
+{t:"All I Want for Christmas Is You",a:"Mariah Carey",why:"첫 소절부터 축제 분위기를 만들어 주는 크리스마스 대표곡.",m:["행복","설렘"],v:["신나는","따뜻한"],s:["겨울"],age:["10대","20대","30대","40대","50대"],theme:["크리스마스"],g:"팝",c:"linear-gradient(135deg,#c84b4d,#efb477)",e:"🔔"},
+{t:"Snowman",a:"Sia",why:"부드럽고 포근한 겨울 감성이 눈 내리는 풍경과 잘 어울려요.",m:["평온","감성","설렘"],v:["잔잔한","따뜻한"],s:["겨울"],age:["10대","20대","30대"],theme:["크리스마스","휴식"],g:"팝",c:"linear-gradient(135deg,#7a9ec7,#c4d8e9)",e:"☃️"},
+{t:"Walking on Sunshine",a:"Katrina & The Waves",why:"햇살처럼 밝은 에너지로 산책이나 여행의 시작을 즐겁게 해요.",m:["행복","지침"],v:["신나는","레트로"],s:["봄","여름"],age:["20대","30대","40대","50대"],theme:["여행","운동"],g:"팝",c:"linear-gradient(135deg,#edb55f,#f6df91)",e:"☀️"},
+{t:"Viva La Vida",a:"Coldplay",why:"웅장한 사운드와 리듬이 새로운 곳으로 떠나는 기분을 선사해요.",m:["행복","분노","설렘"],v:["신나는","감성적인"],s:["봄","여름"],age:["10대","20대","30대","40대"],theme:["여행","운동"],g:"록",c:"linear-gradient(135deg,#6b7eaa,#d1a37c)",e:"🌍"},
+{t:"Put Your Records On",a:"Corinne Bailey Rae",why:"따뜻한 햇살 아래 느긋하게 쉬는 듯한 소울풀한 분위기.",m:["평온","행복","지침"],v:["따뜻한","잔잔한"],s:["봄","여름"],age:["20대","30대","40대"],theme:["휴식","여행"],g:"소울",c:"linear-gradient(135deg,#d7a678,#f1d1a2)",e:"🌼"},
+{t:"Sunday Morning",a:"Maroon 5",why:"여유로운 주말 아침처럼 부드럽고 가벼운 리듬을 느껴보세요.",m:["평온","행복"],v:["잔잔한","따뜻한"],s:["봄","가을"],age:["20대","30대","40대"],theme:["휴식"],g:"팝",c:"linear-gradient(135deg,#c6a98a,#e7d4b5)",e:"🥐"},
+{t:"Blinding Lights",a:"The Weeknd",why:"강렬한 신스와 드라이브 감성이 밤의 속도감을 만들어 줘요.",m:["행복","분노","설렘"],v:["신나는","레트로"],s:["여름","겨울"],age:["10대","20대","30대"],theme:["운동","드라이브"],g:"팝",c:"linear-gradient(135deg,#c04c6e,#6252a3)",e:"🌃"},
+{t:"Take On Me",a:"a-ha",why:"상쾌한 80년대 신스팝으로 몸과 마음을 깨우는 곡이에요.",m:["행복","지침"],v:["신나는","레트로"],s:["여름","봄"],age:["20대","30대","40대","50대"],theme:["운동","드라이브"],g:"팝",c:"linear-gradient(135deg,#3d91aa,#83d0cf)",e:"🎹"},
+{t:"Shape of You",a:"Ed Sheeran",why:"가벼운 비트와 중독성 있는 리듬으로 운동할 때 활력을 줘요.",m:["행복","분노"],v:["신나는","힙한"],s:["여름"],age:["10대","20대","30대"],theme:["운동"],g:"팝",c:"linear-gradient(135deg,#d98b51,#e9c06b)",e:"🏋️"},
+{t:"Dancing Queen",a:"ABBA",why:"세대를 넘어 즐길 수 있는 디스코 명곡, 기분 전환에 제격이에요.",m:["행복","지침"],v:["신나는","레트로"],s:["봄","여름"],age:["20대","30대","40대","50대","60대 이상"],theme:["운동","여행"],g:"팝",c:"linear-gradient(135deg,#8e70b7,#e3bd80)",e:"🕺"},
+{t:"그대에게",a:"무한궤도",why:"힘찬 밴드 사운드와 희망적인 메시지가 에너지를 북돋워 줘요.",m:["행복","분노","지침"],v:["신나는","레트로"],s:["봄","여름"],age:["30대","40대","50대","60대 이상"],theme:["운동","출근"],g:"록",c:"linear-gradient(135deg,#548a9c,#9dc7c8)",e:"🎤"},
+{t:"붉은 노을",a:"이문세",why:"익숙하고 따뜻한 멜로디가 함께 노래하고 싶은 추억을 불러요.",m:["행복","감성"],v:["레트로","따뜻한"],s:["가을"],age:["30대","40대","50대","60대 이상"],theme:["드라이브","여행"],g:"가요",c:"linear-gradient(135deg,#d77c5e,#e5b47e)",e:"🌇"},
+{t:"너를 사랑하고도",a:"전유나",why:"깊은 감정이 담긴 보컬과 선율로 옛 감성에 잠겨 보기 좋아요.",m:["우울","감성"],v:["감성적인","잔잔한"],s:["가을","겨울"],age:["40대","50대","60대 이상"],theme:["감성"],g:"발라드",c:"linear-gradient(135deg,#76657b,#b7a0a8)",e:"🎙️"},
+{t:"사랑은 늘 도망가",a:"임영웅",why:"부드럽고 진솔한 목소리가 편안하게 감정에 머물게 해줘요.",m:["우울","평온","감성"],v:["감성적인","따뜻한"],s:["가을","겨울"],age:["30대","40대","50대","60대 이상"],theme:["감성","휴식"],g:"발라드",c:"linear-gradient(135deg,#a5a6c6,#d1c5dc)",e:"💜"},
+{t:"너무 아픈 사랑은 사랑이 아니었음을",a:"김광석",why:"담담한 기타와 노랫말이 삶의 여러 순간을 돌아보게 해요.",m:["우울","감성","평온"],v:["잔잔한","감성적인"],s:["가을","겨울"],age:["30대","40대","50대","60대 이상"],theme:["감성","휴식"],g:"포크",c:"linear-gradient(135deg,#7c887d,#b8b7a7)",e:"🍂"},
+{t:"Imagine",a:"John Lennon",why:"단순한 피아노와 평화로운 메시지가 마음을 차분하게 해요.",m:["평온","지침"],v:["잔잔한","따뜻한"],s:["모든 계절"],age:["20대","30대","40대","50대","60대 이상"],theme:["휴식"],g:"팝",c:"linear-gradient(135deg,#a4a9b5,#e1dfd6)",e:"🕊️"},
+{t:"Here Comes the Sun",a:"The Beatles",why:"밝은 기타 선율이 긴 하루 끝에 햇살이 돌아오는 느낌을 줘요.",m:["행복","평온"],v:["따뜻한","잔잔한"],s:["봄","여름"],age:["20대","30대","40대","50대","60대 이상"],theme:["휴식","여행"],g:"록",c:"linear-gradient(135deg,#d5b878,#f1e0a6)",e:"🌞"},
+{t:"고백",a:"델리스파이스",why:"청춘 영화의 한 장면 같은 기타 사운드와 풋풋한 감성이 있어요.",m:["설렘","감성"],v:["레트로","감성적인"],s:["봄","가을"],age:["20대","30대","40대"],theme:["설렘","여행"],g:"인디",c:"linear-gradient(135deg,#8398ad,#c4c7ce)",e:"🎞️"},
+{t:"주저하는 연인들을 위해",a:"잔나비",why:"빈티지한 사운드와 서정적인 분위기가 마음에 오래 남아요.",m:["설렘","감성","평온"],v:["레트로","감성적인"],s:["봄","가을"],age:["10대","20대","30대"],theme:["감성","설렘"],g:"인디",c:"linear-gradient(135deg,#b67e62,#e0bd96)",e:"📻"},
+{t:"비",a:"폴킴",why:"비 오는 날 창가에서 듣기 좋은 섬세한 감성 발라드.",m:["우울","감성","평온"],v:["잔잔한","감성적인"],s:["봄","가을"],age:["20대","30대"],theme:["감성","휴식"],g:"발라드",c:"linear-gradient(135deg,#718ba5,#b7c8d2)",e:"🌧️"},
+{t:"내가 너의 곁에 잠시 살았다는 걸",a:"토이",why:"오래된 기억과 따뜻한 여운을 천천히 되짚게 하는 곡이에요.",m:["우울","감성"],v:["잔잔한","감성적인"],s:["가을","겨울"],age:["30대","40대","50대"],theme:["감성"],g:"발라드",c:"linear-gradient(135deg,#6b718b,#b1a7b5)",e:"📝"},
+{t:"오래된 노래",a:"스탠딩 에그",why:"소박한 어쿠스틱 사운드가 편안한 하루의 배경이 되어줘요.",m:["평온","감성","지침"],v:["잔잔한","따뜻한"],s:["봄","가을"],age:["20대","30대","40대"],theme:["휴식","감성"],g:"인디",c:"linear-gradient(135deg,#a3a58a,#d7d1b1)",e:"🪴"},
+{t:"널 사랑하겠어",a:"동물원",why:"편안한 포크 감성이 사랑과 일상의 소중함을 조용히 전해요.",m:["평온","설렘"],v:["따뜻한","레트로"],s:["봄","가을"],age:["30대","40대","50대","60대 이상"],theme:["감성","휴식"],g:"포크",c:"linear-gradient(135deg,#8d9b89,#c9c6a6)",e:"🌱"},
+{t:"아로하",a:"조정석",why:"다정한 고백과 편안한 멜로디가 기분 좋은 미소를 만들어요.",m:["행복","설렘","평온"],v:["따뜻한","감성적인"],s:["봄","여름"],age:["10대","20대","30대","40대"],theme:["설렘"],g:"발라드",c:"linear-gradient(135deg,#8bb8a9,#c5dfce)",e:"💚"},
+{t:"내 손을 잡아",a:"아이유",why:"힘찬 리듬과 시원한 보컬이 가볍게 달리거나 움직일 때 좋아요.",m:["행복","분노"],v:["신나는","힙한"],s:["봄","여름"],age:["10대","20대","30대"],theme:["운동"],g:"K-pop",c:"linear-gradient(135deg,#dd8e8e,#f1c4a3)",e:"✊"},
+{t:"우주를 줄게",a:"볼빨간사춘기",why:"통통 튀는 기타와 사랑스러운 감성이 산뜻한 기분을 만들어 줘요.",m:["행복","설렘"],v:["신나는","따뜻한"],s:["봄","여름"],age:["10대","20대"],theme:["설렘","여행"],g:"인디",c:"linear-gradient(135deg,#e79c81,#f3d0a2)",e:"🪐"},
+{t:"L-O-V-E",a:"Nat King Cole",why:"재즈 특유의 우아함과 부드러움으로 여유로운 시간을 채워요.",m:["평온","설렘"],v:["레트로","따뜻한"],s:["봄","가을"],age:["30대","40대","50대","60대 이상"],theme:["휴식","감성"],g:"재즈",c:"linear-gradient(135deg,#8d806c,#c6b49a)",e:"🎷"},
+{t:"Fly Me to the Moon",a:"Frank Sinatra",why:"스윙감 있는 클래식 재즈가 저녁의 분위기를 근사하게 바꿔줘요.",m:["평온","행복"],v:["레트로","따뜻한"],s:["모든 계절"],age:["30대","40대","50대","60대 이상"],theme:["휴식","드라이브"],g:"재즈",c:"linear-gradient(135deg,#716b8d,#b5a6b9)",e:"🌙"},
+{t:"Time After Time",a:"Cyndi Lauper",why:"80년대 팝의 따뜻한 감성과 진심 어린 멜로디를 느껴보세요.",m:["감성","설렘","우울"],v:["레트로","감성적인"],s:["가을","겨울"],age:["20대","30대","40대","50대"],theme:["감성"],g:"팝",c:"linear-gradient(135deg,#a274a3,#d0b4cf)",e:"⏳"},
+{t:"Dreams",a:"Fleetwood Mac",why:"몽환적인 기타와 리듬이 생각을 잠시 내려놓게 해주는 곡이에요.",m:["평온","감성"],v:["몽환적인","레트로"],s:["여름","가을"],age:["20대","30대","40대","50대"],theme:["드라이브","휴식"],g:"록",c:"linear-gradient(135deg,#8b9c86,#c7b89c)",e:"💫"},
+{t:"The Nights",a:"Avicii",why:"후렴의 폭발적인 에너지가 새로운 도전과 여행을 응원해요.",m:["행복","설렘","분노"],v:["신나는","힙한"],s:["여름"],age:["10대","20대","30대"],theme:["여행","운동"],g:"EDM",c:"linear-gradient(135deg,#e49c58,#edcc81)",e:"🌠"},
+{t:"A Sky Full of Stars",a:"Coldplay",why:"반짝이는 사운드가 밤하늘과 축제 같은 순간을 떠올리게 해요.",m:["행복","설렘"],v:["신나는","몽환적인"],s:["여름","겨울"],age:["10대","20대","30대","40대"],theme:["여행","크리스마스"],g:"팝",c:"linear-gradient(135deg,#7a77c9,#d59cd5)",e:"⭐"}
+];
+const moods=document.querySelectorAll("#moods .chip"),themes=document.querySelectorAll("#themes .chip");
+let selectedMood="",selectedTheme="",shown=[],likes=JSON.parse(localStorage.getItem("playlistLikes")||"[]");
+const toastEl=document.getElementById("toast");
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");setTimeout(()=>toastEl.classList.remove("show"),1800)}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function selectChip(group,val){group.forEach(b=>b.classList.toggle("active",b.dataset.value===val));}
+moods.forEach(b=>b.onclick=()=>{selectedMood=selectedMood===b.dataset.value?"":b.dataset.value;selectChip(moods,selectedMood)});
+themes.forEach(b=>b.onclick=()=>{selectedTheme=selectedTheme===b.dataset.value?"":b.dataset.value;selectChip(themes,selectedTheme)});
+function scoreSong(song,age,season,vibe,mood,theme){
+ let score=0;
+ if(age!=="all"&&song.age.includes(age))score+=3;
+ if(season!=="all"&&(song.s.includes(season)||song.s.includes("모든 계절")))score+=3;
+ if(vibe!=="all"&&song.v.includes(vibe))score+=4;
+ if(mood&&song.m.includes(mood))score+=5;
+ if(theme&&song.theme.includes(theme))score+=6;
+ if(theme==="크리스마스"&&song.t.toLowerCase().includes("christmas"))score+=5;
+ return score;
+}
+function recommend(){
+ const age=document.getElementById("age").value,season=document.getElementById("season").value,vibe=document.getElementById("vibe").value;
+ let pool=library.map(x=>({...x,score:scoreSong(x,age,season,vibe,selectedMood,selectedTheme)})).filter(x=>x.score>0);
+ if(!pool.length)pool=library.map(x=>({...x,score:0}));
+ pool.sort((a,b)=>b.score-a.score);
+ // Shuffle within similar score bands for varied results.
+ let candidates=pool.slice(0,Math.min(pool.length,24));
+ shown=shuffle(candidates).slice(0,5);
+ document.getElementById("resultTitle").textContent=selectedTheme?`${selectedTheme} 플레이리스트`:selectedMood?`${selectedMood} 무드 믹스`:"오늘의 무드 믹스";
+ const choices=[age!=="all"?age:null,season!=="all"?season:null,vibe!=="all"?vibe:null,selectedMood||null,selectedTheme||null].filter(Boolean);
+ document.getElementById("resultSub").textContent=choices.length?choices.join(" · ")+" 취향으로 고른 음악 5곡이에요.":"지금 듣기 좋은 음악 5곡을 골랐어요.";
+ render();
+}
+function render(){const el=document.getElementById("tracks");el.innerHTML="";shown.forEach((s,i)=>{const liked=likes.includes(s.t+"|"+s.a);const row=document.createElement("article");row.className="track";row.innerHTML=`<div class="cover" style="background:${s.c}">${s.e}</div><div class="track-info"><h3>${esc(s.t)}</h3><span>${esc(s.a)} · ${esc(s.g)}</span></div><div class="reason">${esc(s.why)}</div><button class="like ${liked?"liked":""}" aria-label="좋아요">${liked?"♥":"♡"}</button>`;row.querySelector(".like").onclick=()=>toggleLike(s);el.append(row)})}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function toggleLike(s){const k=s.t+"|"+s.a;if(likes.includes(k))likes=likes.filter(x=>x!==k);else likes.push(k);localStorage.setItem("playlistLikes",JSON.stringify(likes));render();toast(likes.includes(k)?"좋아요에 저장했어요 ♥":"좋아요를 취소했어요")}
+document.getElementById("generate").onclick=recommend;document.getElementById("again").onclick=recommend;
+document.querySelectorAll(".theme-card").forEach(card=>card.onclick=()=>{if(card.dataset.age){document.getElementById("age").value=card.dataset.age;toast(card.dataset.age+" 취향을 선택했어요")}if(card.dataset.season){document.getElementById("season").value=card.dataset.season;toast(card.dataset.season+" 음악을 골라볼게요")}if(card.dataset.theme){selectedTheme=card.dataset.theme;selectChip(themes,selectedTheme);toast(selectedTheme+" 테마를 선택했어요")}recommend();document.getElementById("recommend").scrollIntoView({behavior:"smooth"})});
+const dailyPicks=[
+{t:"오늘은 가볍게, 마음을 환기해요",txt:"잠깐의 여유가 필요한 순간. 부드러운 멜로디가 오늘을 조금 더 편안하게 만들어 줄 거예요.",song:"Put Your Records On",artist:"Corinne Bailey Rae",emoji:"☀️"},
+{t:"작은 설렘을 발견하는 하루",txt:"평범한 순간도 음악과 함께라면 조금 특별해질 수 있어요.",song:"Love Lee",artist:"AKMU",emoji:"🍋"},
+{t:"천천히 나에게 집중하기",txt:"서두르지 말고 오늘의 속도를 찾아보세요. 차분한 음악과 함께.",song:"밤편지",artist:"아이유",emoji:"🌙"},
+{t:"기분 좋은 에너지 충전",txt:"몸을 움직이고 싶을 때, 리듬에 기대어 활기를 채워보세요.",song:"Dynamite",artist:"BTS",emoji:"✨"},
+{t:"오늘의 풍경을 기억하기",txt:"창밖을 바라보거나 잠시 산책하며 하루의 장면을 담아보세요.",song:"여수 밤바다",artist:"버스커 버스커",emoji:"🌊"}
+];
+function updateDaily(){
+ const daySeed=()=>{const d=new Date();return d.getFullYear()*372+d.getMonth()*31+d.getDate()};
+ function chooseDaily(randomize=false){
+  const age=document.getElementById("age").value,season=document.getElementById("season").value,vibe=document.getElementById("vibe").value;
+  let ranked=library.map(x=>({...x,score:scoreSong(x,age,season,vibe,selectedMood,selectedTheme)})).sort((a,b)=>b.score-a.score);
+  let top=ranked.slice(0,Math.max(5,Math.min(15,ranked.length)));
+  let pick=top[(randomize?Math.floor(Math.random()*top.length):daySeed()%top.length)];
+  const copy={t:"오늘의 취향에 맞춘 한 곡",txt:`${[age!="all"?age:null,season!="all"?season:null,selectedMood||null,selectedTheme||null,vibe!="all"?vibe:null].filter(Boolean).join(" · ")||"오늘의 날짜와 분위기"}를 바탕으로 골랐어요. 오늘의 음악으로 기분을 채워보세요.`,song:pick.t,artist:pick.a,emoji:pick.e};
+  document.getElementById("dailyTitle").textContent=copy.t;document.getElementById("dailyText").textContent=copy.txt;document.getElementById("dailyCover").textContent=copy.emoji;document.getElementById("dailyCover").style.background=pick.c;
+  return pick;
+ }
+ let dailySong=chooseDaily();
+ document.getElementById("dailyRefresh").onclick=()=>{dailySong=chooseDaily(true);toast("오늘의 추천곡을 새로 골랐어요")};
+ document.getElementById("dailyRecommend").onclick=()=>{shown=[dailySong,...shuffle(library.filter(x=>x.t!==dailySong.t)).slice(0,4)];document.getElementById("resultTitle").textContent="오늘의 데일리 픽";document.getElementById("resultSub").textContent="선택한 취향을 반영한 오늘의 추천곡과 어울리는 음악 5곡";render();document.getElementById("recommend").scrollIntoView({behavior:"smooth"})};
+ moods.forEach(b=>b.addEventListener("click",()=>dailySong=chooseDaily()));themes.forEach(b=>b.addEventListener("click",()=>dailySong=chooseDaily()));document.getElementById("age").addEventListener("change",()=>dailySong=chooseDaily());document.getElementById("season").addEventListener("change",()=>dailySong=chooseDaily());document.getElementById("vibe").addEventListener("change",()=>dailySong=chooseDaily());
+}
+updateDaily();recommend();
+</script>
+</body>
+</html>
